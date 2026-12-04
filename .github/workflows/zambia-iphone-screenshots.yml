@@ -1,5 +1,8 @@
 name: Capture Zambia iPhone review screenshots
 'on':
+  pull_request:
+    branches: ['codex/apple-zambia-20261030']
+    paths: ['mobile/**', '.github/workflows/zambia-iphone-screenshots.yml']
   push:
     branches: ['codex/apple-zambia-20261030']
     paths: ['.github/workflows/zambia-iphone-screenshots.yml']
@@ -32,7 +35,7 @@ jobs:
           appendFileSync(process.env.GITHUB_OUTPUT, 'apps=' + JSON.stringify(apps) + '\n');
           JS
         env:
-          REQUESTED_APP: ${{ inputs.app || 'zedmall' }}
+          REQUESTED_APP: ${{ inputs.app || (github.event_name == 'pull_request' && 'all') || 'zedmall' }}
   screenshots:
     needs: catalog
     runs-on: macos-26
@@ -112,6 +115,8 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "screenshots/$APP_KEY-$SIZE-home-15s.png"
             sleep 20
             xcrun simctl io "$DEVICE" screenshot "screenshots/$APP_KEY-$SIZE-home-35s.png"
+            sleep 55
+            xcrun simctl io "$DEVICE" screenshot "screenshots/$APP_KEY-$SIZE-home-90s.png"
             xcrun simctl shutdown "$DEVICE"
           done
           cp mobile/.generated/build-manifest.json screenshots/

@@ -1,5 +1,15 @@
 # Zambia iPhone preparation
 
+## Catalogue release preparation — 4 December 2026
+
+The owner approved a catalogue-only iPhone release while commercial payments are unavailable. All seven physical-shopping entries now set `catalogOnly: true`. This applies to the bundled iPhone copy only; it does not change the websites or published Android apps.
+
+Catalogue mode blocks checkout, payment requests and order persistence at their entry points, including direct calls with an existing cart. The interface explains that ordering is unavailable, preserves search and product browsing, labels the bag as a saved selection, and replaces payment/delivery promises with catalogue information. The previous confirmed-payment path remains covered by tests for a future separately validated commerce release.
+
+Local checks execute 11 tests against each of the seven pinned source revisions and build each web bundle. The build manifest records `catalogOnly`. Genuine iPhone capture runs on preparation pull requests and produces 15-, 35- and 90-second images for inspection; it does not sign or upload apps. The earlier AgroMall capture completed but still showed a loading collection, so it was not uploaded as a store screenshot.
+
+**Product-data blocker:** the shared ZedGlow/AgroMall `/api/products` service returned HTTP 502 with `UPSTREAM_ERROR`, upstream 403 and the message “You are not subscribed to this API.” Restore the provider subscription/access and re-test live product loading before public submission. No subscription was purchased or API credentials changed. Visual QA remains required. Update store descriptions, review notes and privacy disclosures for catalogue-only behaviour, select the new signed build and replace screenshots to match it before submission.
+
 This directory prepares existing Zambia storefronts for iPhone. It does not change the live sites or their Android releases. The catalog in `apps.json` records all 11 existing apps and pins the source commit for each one. All 11 explicit bundle IDs and App Store Connect app records have been created and independently verified through Apple's API. Signed version 1.0 (build 1) of all seven physical-goods apps has been uploaded successfully. No Zambia app has been submitted for beta review or public App Store review.
 
 ## Build coverage

@@ -30,7 +30,8 @@ for (const entry of rootFiles) {
 if (rootFiles.some(e => e.name === 'assets' && e.isDirectory())) {
   await cp(path.join(source, 'assets'), path.join(out, 'assets'), { recursive: true });
 }
-let html = nativeHtml(await readFile(path.join(source, 'index.html'), 'utf8'));
+let html = nativeHtml(await readFile(path.join(source, 'index.html'), 'utf8'), { catalogOnly: app.catalogOnly === true });
+if (app.catalogOnly) await cp(path.join(mobile, 'client/catalog-only.js'), path.join(out, 'vendor/catalog-only.js'));
 const twMatch = html.match(/<script>\s*(tailwind\.config\s*=[\s\S]*?)<\/script>/);
 if (!twMatch) throw new Error('Missing Tailwind theme');
 const context = { tailwind: {} };
@@ -66,5 +67,5 @@ const icon = await sharp(path.join(source, 'icon-512.png')).resize(1024, 1024).f
 await writeFile(path.join(mobile, '.generated/AppIcon-512@2x.png'), icon);
 const splashIcon = await sharp(icon).resize(512, 512).png().toBuffer();
 await sharp({ create: { width: 2732, height: 2732, channels: 3, background: '#ffffff' } }).composite([{ input: splashIcon, gravity: 'centre' }]).png().toFile(path.join(mobile, '.generated/splash.png'));
-await writeFile(path.join(mobile, '.generated/build-manifest.json'), JSON.stringify({ app: app.key, bundleId: app.bundleId, sourceCommit: app.sourceCommit, version: '1.0', status: 'unsigned-development-build', reviewReady: false }, null, 2) + '\n');
-console.log(`Bundled ${app.name}: native assets, local SDK/CSS, payment confirmation required. Not submitted to Apple.`);
+await writeFile(path.join(mobile, '.generated/build-manifest.json'), JSON.stringify({ app: app.key, bundleId: app.bundleId, sourceCommit: app.sourceCommit, version: '1.0', catalogOnly: app.catalogOnly === true, status: 'unsigned-development-build', reviewReady: false }, null, 2) + '\n');
+console.log(`Bundled ${app.name}: native assets, local SDK/CSS, ${app.catalogOnly ? 'catalogue only; no ordering or payment' : 'payment confirmation required'}. Not submitted to Apple.`);

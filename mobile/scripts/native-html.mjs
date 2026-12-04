@@ -4,7 +4,7 @@ export function replaceOnce(source, needle, replacement) {
 }
 
 // Apply only to the bundled iPhone copy; the live website is not rewritten.
-export function nativeHtml(source) {
+export function nativeHtml(source, { catalogOnly = false } = {}) {
   let html = replaceOnce(source, '<head>', '<head>\n<script>window.__ORIZIS_NATIVE__ = true;</script>');
   html = replaceOnce(html,
     "const IS_INSTALLED = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;",
@@ -30,5 +30,17 @@ export function nativeHtml(source) {
   html = replaceOnce(html,
     "if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});",
     '// Bundled iPhone client: no web service worker registration.');
+  if (catalogOnly) {
+    // Stop at every entry point, including direct calls and stale cart state.
+    // The production websites and Android packages are not changed.
+    for (const signature of [
+      'function openCheckout() {',
+      'async function submitPayment() {',
+      'async function tryRealPayment(order) {',
+      'function saveOrder(ref, o) {'
+    ]) html = replaceOnce(html, signature, `${signature}\n        return false; // Catalogue release: ordering is unavailable.`);
+    html = replaceOnce(html, '</head>', '<style>#checkoutBtn,#checkoutModal,#vpSlot{display:none!important}</style>\n</head>');
+    html = replaceOnce(html, '</body>', '<script src="vendor/catalog-only.js"></script>\n</body>');
+  }
   return html;
 }
