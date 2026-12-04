@@ -27,7 +27,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "63426f69-1b0f-45b3-8db2-184be1d9b535"
+      "appleBuildId": "63426f69-1b0f-45b3-8db2-184be1d9b535",
+      "catalogOnly": true
     },
     {
       "key": "zedglow",
@@ -55,7 +56,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "2f08bbd6-d307-4879-9551-bfa825131d45"
+      "appleBuildId": "2f08bbd6-d307-4879-9551-bfa825131d45",
+      "catalogOnly": true
     },
     {
       "key": "mwanako",
@@ -83,7 +85,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "ff1847d5-6161-498f-97d8-5676362609ab"
+      "appleBuildId": "ff1847d5-6161-498f-97d8-5676362609ab",
+      "catalogOnly": true
     },
     {
       "key": "chipazi",
@@ -111,7 +114,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "b4ed220e-9440-4757-b2f6-bbc6dde8ab26"
+      "appleBuildId": "b4ed220e-9440-4757-b2f6-bbc6dde8ab26",
+      "catalogOnly": true
     },
     {
       "key": "kayachi",
@@ -139,7 +143,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "2ce15ebe-3d6f-4bd3-8eda-453091a89096"
+      "appleBuildId": "2ce15ebe-3d6f-4bd3-8eda-453091a89096",
+      "catalogOnly": true
     },
     {
       "key": "zuwango",
@@ -167,7 +172,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "1aaa8692-1260-4c88-a997-35283eb33d7e"
+      "appleBuildId": "1aaa8692-1260-4c88-a997-35283eb33d7e",
+      "catalogOnly": true
     },
     {
       "key": "agromall",
@@ -195,7 +201,8 @@
         "internalBuildState": "READY_FOR_BETA_TESTING",
         "externalBuildState": "READY_FOR_BETA_SUBMISSION"
       },
-      "appleBuildId": "6a7c9473-4105-4405-8307-f652293509bf"
+      "appleBuildId": "6a7c9473-4105-4405-8307-f652293509bf",
+      "catalogOnly": true
     },
     {
       "key": "vochira",
